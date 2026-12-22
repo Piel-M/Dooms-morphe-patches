@@ -426,7 +426,7 @@ val CHARGEMETER_COMPATIBILITY = Compatibility(
         packageName = "dev.km.android.chargemeter",
         apkFileType = ApkFileType.XAPK,
         appIconColor = 0x4CAF50,
-        targets = listOf(AppTarget(version = "3.0.1", versionCode = 81))
+        targets = listOf(AppTarget(version = "3.0.14", versionCode = 95))
     )
 
 val CITIZEN_COMPATIBILITY = Compatibility(

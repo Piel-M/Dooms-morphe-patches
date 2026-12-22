@@ -554,7 +554,7 @@
 
 ## Charge Meter (dev.km.android.chargemeter)
 
-**Supported versions:** `3.0.1`
+**Supported versions:** `3.0.14`
 
 | Patch | Details |
 |---|---|

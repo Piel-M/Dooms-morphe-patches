@@ -5040,12 +5040,12 @@
           "signatures": null,
           "targets": [
             {
-              "version": "3.0.1",
+              "version": "3.0.14",
               "versionCodes": {
-                "ARM64_V8A": 81,
-                "ARMEABI_V7A": 81,
-                "X86_64": 81,
-                "X86": 81
+                "ARM64_V8A": 95,
+                "ARMEABI_V7A": 95,
+                "X86_64": 95,
+                "X86": 95
               },
               "isExperimental": false,
               "minSdk": null,

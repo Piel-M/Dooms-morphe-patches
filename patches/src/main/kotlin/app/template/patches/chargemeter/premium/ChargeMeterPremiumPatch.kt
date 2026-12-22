@@ -9,30 +9,16 @@ import app.template.patches.shared.Constants.CHARGEMETER_COMPATIBILITY
 import app.template.patches.shared.returnEarly
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-// Charge Meter v2.9.7 — SharedPreferences premium bypass + Pairip license bypass.
+// Charge Meter v3.0.14 — SharedPreferences premium bypass + Pairip license bypass.
 //
 // PREMIUM MODEL
 // No ViewModel/cache — every gate independently calls:
 //   getSharedPreferences("PremiumPreference", 0).getBoolean("premium_user", false)
 //
-// VERIFYERROR HISTORY
-// Injecting into MainActivity.onCreate() caused VerifyError because:
-// - v13/v14/v15: verifier sees v14+v15 as wide pair used later → v15=Undefined
-// - v0/v1/v2:   const-string at [0x0] then move-result-object at [0x3]; verifier
-//   rejects because byte offset [0x3] is still inside the const-string encoding.
-//   Root cause: addInstructions(0,...) inserts BEFORE the first instruction, and
-//   the verifier's byte-offset tracking conflicts with the large method's type state.
-//
-// SOLUTION: inject into App.onCreate() (the Application subclass) instead.
-// - Runs before any Activity onCreate — persists premium_user=true to disk.
-// - Small method (.registers 5), simple body, no wide types, no type conflicts.
-// - Inject at index 1 (after invoke-super) using v0/v1/v2 (immediately overwritten).
-// - All subsequent getSharedPreferences reads in x7/j, x7/o, widgets etc return true.
-//
 // PATCH TARGETS
 // 1. App.onCreate()      — write premium_user=true at startup (covers all read sites)
 // 2. SettingsActivity.onResume() — override getBoolean result for GET PREMIUM card
-// 3. ProfileActivity.u(Z)V      — force write-path to always persist true
+// 3. wd0.d(String)V      — force write-path to always persist true (was ProfileActivity.u in 3.0.1)
 // 4. LicenseClient.processResponse() — skip Pairip license check
 
 @Suppress("unused")
@@ -71,8 +57,8 @@ val chargeMeterPremiumPatch = bytecodePatch(
             fp.method.replaceInstruction(moveResultIdx, "const/4 v$reg, 0x1")
         }
 
-        // 3. ProfileActivity.u(Z)V — always write true to SharedPrefs.
-        SetPremiumFingerprint.method.addInstruction(0, "const/4 p1, 0x1")
+        // 3. wd0.d(String)V — force non-null String so premium_user is always written as true.
+        SetPremiumFingerprint.method.addInstruction(0, """const-string p1, "morphe"""")
 
         // 4. Pairip — skip license check.
         ProcessLicenseResponseFingerprint.method.returnEarly()

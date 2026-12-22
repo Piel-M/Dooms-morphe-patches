@@ -150,7 +150,7 @@ Bug reports must include:
 | 51 | [**Case Tracker**](PATCHES.md#case-tracker-comsaldouscasetracker) | 1 | `5.6.0` | [`com.saldous.casetracker`](https://play.google.com/store/apps/details?id=com.saldous.casetracker) |
 | 52 | [**Cashew**](PATCHES.md#cashew-combudgettracker_app) | 1 | `6.7.2` | [`com.budget.tracker_app`](https://play.google.com/store/apps/details?id=com.budget.tracker_app) |
 | 53 | [**Cast to TV**](PATCHES.md#cast-to-tv-castvideoscreenmirroringcasttotv) | 1 | `2.5.4` | [`cast.video.screenmirroring.casttotv`](https://play.google.com/store/apps/details?id=cast.video.screenmirroring.casttotv) |
-| 54 | [**Charge Meter**](PATCHES.md#charge-meter-devkmandroidchargemeter) | 1 | `3.0.1` | [`dev.km.android.chargemeter`](https://play.google.com/store/apps/details?id=dev.km.android.chargemeter) |
+| 54 | [**Charge Meter**](PATCHES.md#charge-meter-devkmandroidchargemeter) | 1 | `3.0.14` | [`dev.km.android.chargemeter`](https://play.google.com/store/apps/details?id=dev.km.android.chargemeter) |
 | 55 | [**Citizen**](PATCHES.md#citizen-sp0ncitizen) | 1 | `0.1307.0` | [`sp0n.citizen`](https://play.google.com/store/apps/details?id=sp0n.citizen) |
 | 56 | [**Citymapper**](PATCHES.md#citymapper-comcitymapperapprelease) | 1 | `11.60` | [`com.citymapper.app.release`](https://play.google.com/store/apps/details?id=com.citymapper.app.release) |
 | 57 | [**Clickmate**](PATCHES.md#clickmate-cominscodeautoclicker) | 1 | `7.1.6` | [`com.inscode.autoclicker`](https://play.google.com/store/apps/details?id=com.inscode.autoclicker) |

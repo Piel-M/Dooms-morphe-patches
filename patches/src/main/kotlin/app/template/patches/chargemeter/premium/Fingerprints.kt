@@ -21,7 +21,7 @@ internal object AppOnCreateFingerprint : Fingerprint(
 
 // SettingsActivity.onResume()V — reads premium_user on every Settings open.
 // Controls GET PREMIUM card visibility and premium badge icons on SeekBar rows.
-// String order: "premium_user" THEN "PremiumPreference" (reversed vs other methods).
+// String order in 3.0.14: "PremiumPreference" THEN "premium_user".
 // Overrides move-result after getBoolean → const/4 reg, 0x1.
 internal object SettingsActivityOnResumePremiumFingerprint : Fingerprint(
     definingClass = "Ldev/km/android/chargemeter/Activities/SettingsActivity;",
@@ -30,8 +30,8 @@ internal object SettingsActivityOnResumePremiumFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     parameters = emptyList(),
     filters = listOf(
-        string("premium_user"),
         string("PremiumPreference"),
+        string("premium_user"),
         methodCall(
             definingClass = "Landroid/content/SharedPreferences;",
             name = "getBoolean",
@@ -39,17 +39,20 @@ internal object SettingsActivityOnResumePremiumFingerprint : Fingerprint(
     ),
 )
 
-// ProfileActivity.u(Z)V — sole write point for premium_user SharedPreference.
-// Inject const/4 p1, 0x1 at index 0 → always writes true.
+// wd0.d(String)V — sole write point for premium_user SharedPreference (3.0.14).
+// R8 moved ProfileActivity.u(Z)V into obfuscated class wd0.
+// Takes a String: non-null → premium_user=true + premium_source=string,
+// null → premium_user=false. Inject const-string p1, "morphe" at index 0.
 internal object SetPremiumFingerprint : Fingerprint(
-    definingClass = "Ldev/km/android/chargemeter/Activities/ProfileActivity;",
-    name = "u",
+    definingClass = "Lwd0;",
+    name = "d",
     returnType = "V",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    parameters = listOf("Z"),
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    parameters = listOf("Ljava/lang/String;"),
     filters = listOf(
         string("PremiumPreference"),
         string("premium_user"),
+        string("premium_source"),
     ),
 )
 
