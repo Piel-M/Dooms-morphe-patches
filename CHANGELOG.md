@@ -1,3 +1,9 @@
+## [1.25.1](https://github.com/Piel-M/morphe-patches/compare/v1.25.0...v1.25.1) (2026-12-22)
+
+### 🚀 Updated App Support
+
+* trigger release for ChargeMeter 3.0.14 patch ([6fc4136](https://github.com/Piel-M/morphe-patches/commit/6fc4136a9a5a52fa9d75995dd699436fe6119588))
+
 ## 1.0.0 (2026-12-22)
 
 ### 🐛 Bug Fixes
